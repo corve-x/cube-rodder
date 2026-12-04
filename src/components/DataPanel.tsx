@@ -7,6 +7,7 @@ import {
   previewBackup,
   previewCsTimer,
   restoreBackup,
+  clearAllLocalData,
   type CsPreview,
   type ImportPlan,
 } from "../db/db";
@@ -29,10 +30,37 @@ type Pending =
 export function DataPanel() {
   const [pending, setPending] = useState<Pending | null>(null);
   const [withSettings, setWithSettings] = useState(true);
+  const [clearing, setClearing] = useState(false);
   const [message, setMessage] = useState<{
     text: string;
     bad?: boolean;
   } | null>(null);
+
+  const handleClearData = async () => {
+    const confirmed = window.confirm(
+      "Clear all Cube Rodder data in this browser?\n\n" +
+        "This permanently deletes your solves, sessions, practice history, " +
+        "case markers, custom algorithms, and saved presets. " +
+        "Your settings will return to their defaults.\n\n" +
+        "To keep a copy, choose Cancel and download a backup first.",
+    );
+
+    if (!confirmed) return;
+
+    setClearing(true);
+    try {
+      await clearAllLocalData();
+      setPending(null);
+      setMessage({ text: "Data cleared. Session 1 is ready." });
+    } catch {
+      setMessage({
+        text: "Couldn’t clear your data. Please try again.",
+        bad: true,
+      });
+    } finally {
+      setClearing(false);
+    }
+  };
 
   const download = async () => {
     const blob = new Blob([JSON.stringify(makeBackup(await exportData()))], {
@@ -100,6 +128,7 @@ export function DataPanel() {
     <fieldset
       className="mb-4 rounded-xl border p-3"
       style={{ borderColor: "var(--line)" }}
+      disabled={clearing}
     >
       <legend className="px-1 font-semibold">Data</legend>
       <p className="muted mt-0 text-sm">
@@ -189,6 +218,15 @@ export function DataPanel() {
           </div>
         </div>
       )}
+      <div className="mt-4">
+        <button
+          type="button"
+          className="btn btn-danger"
+          onClick={handleClearData}
+        >
+          {clearing ? "Clearing…" : "Clear all local data"}
+        </button>
+      </div>
       {message && (
         <p
           role={message.bad ? "alert" : "status"}

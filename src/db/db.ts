@@ -187,6 +187,22 @@ export async function exportData(d = db): Promise<BackupData> {
   });
 }
 
+export async function clearAllLocalData(d = db): Promise<void> {
+  const tables = allTables(d);
+
+  await d.transaction("rw", tables, async () => {
+    for (const table of tables) {
+      await table.clear();
+    }
+
+    await d.sessions.add({
+      id: DEFAULT_SESSION_ID,
+      name: "Session 1",
+      createdAt: Date.now(),
+    });
+  });
+}
+
 export interface ImportPlan {
   table: string;
   incoming: number;
