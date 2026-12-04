@@ -1,3 +1,4 @@
 export const SCOPE_NOTE =
-  "Dedicated practice currently supports the CFOP method only: Cross, F2L, OLL, and PLL. You can use the main solve timer with any solving method.";
-export const CREATOR = "Cube Rodder is build as a practice project by Satya";
+  "The main timer works with any solving method. Practice covers the four CFOP stages.";
+export const CREATOR =
+  "I'm Satya. I built Cube Rodder to time your cube solves and practice CFOP.";

@@ -26,18 +26,10 @@ export default function AboutPage() {
       <section className="panel text-sm">
         <h2 className="h2">Guide credits</h2>
         <p>
-          For the OLL and PLL case identification, case names and groupings and
-          schematics, I referred to <strong>CubeHead's</strong> OLL and PLL
-          guides. Note that I am not using any schematics or images directly
-          from the PDF, instead I have functions to create the schematics for.
-          Hence the guide remains authors work and are not included in this
-          app.{" "}
-        </p>
-        <p className="mb-0">
-          All case diagrams are drawn by Cube Rodder from cube-state data
-          checked in tests. Recognition tips are written for this app.
-          Algorithms labelled “added alternative” are not from the guides. Cube
-          Rodder is not affiliated with CubeHead or csTimer.
+          I used CubeHead's guides for the OLL and PLL case names, groups, and
+          algorithms. Cube Rodder draws each diagram from sticker data. I wrote
+          the recognition tips for this app. Algorithms marked “added
+          alternative” come from outside the guides.
         </p>
       </section>
       <section className="panel text-sm">
