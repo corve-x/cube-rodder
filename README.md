@@ -1,6 +1,6 @@
 # Cube Rodder
 
-A 3×3 timer for speedcubing with CFOP practice.
+Cube Rodder is a 3×3 timer for full solves and CFOP practice. Pick an OLL or PLL case, drill it, and track your median for that case.
 
 **Timer controls:** Hold Space until the timer is ready, then release. With
 inspection enabled, the first release starts inspection. Hold and release
@@ -14,8 +14,6 @@ solve averages.
 history or export a backup from Settings -> Data.
 
 ### Software and tools
-
-The details credits table is present at [THIRD_PARTY.md](THIRD_PARTY.md)
 
 This is built alongside [Claude](https://claude.ai/), used as a coding partner for working with reference material and reasoning through implementation details. As there are a lot of cases and the scramble logic makes it convinient to use it.
 
