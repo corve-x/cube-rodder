@@ -7,6 +7,9 @@ A timer for your 3×3 solves. Hold Space until the timer is ready, release to go
 - Multiple sessions, all times and saves are local to the browser can be either imported from cstimer or exported.
 - Seperate statistics details.
 - Schematic diagrams for scrambles and practice modes.
+- All features highly customizable from settings.
+- Timer delay, 3 fonts to choose from, customize appearence for app and cube.
+- Save presets and switch between at any time.
 
 ## Credits and acknowledgements
 
