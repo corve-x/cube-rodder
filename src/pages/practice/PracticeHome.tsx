@@ -18,18 +18,10 @@ export function PracticeHome() {
     [],
   );
   const cards = [
-    ["cross", "Cross", "Time your cross from a fresh scramble, in any colour."],
-    ["f2l", "F2L", "Time all four pairs, with optional manual splits."],
-    [
-      "oll",
-      "OLL",
-      `${OLL_CASES.length} cases: recognise, choose an algorithm, drill it.`,
-    ],
-    [
-      "pll",
-      "PLL",
-      `${PLL_CASES.length} cases: compare your algorithms over timed sets.`,
-    ],
+    ["cross", "Cross", ""],
+    ["f2l", "F2L", ""],
+    ["oll", "OLL", `${OLL_CASES.length} cases`],
+    ["pll", "PLL", `${PLL_CASES.length} cases`],
   ] as const;
   return (
     <div className="mx-auto grid w-full max-w-4xl gap-4 p-3">
