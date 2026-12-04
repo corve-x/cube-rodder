@@ -1,6 +1,6 @@
 # Cube Rodder
 
-A 3×3 timer for speedcubing with CFOP practice. This is built alongside [Claude](https://claude.ai/), used as a coding partner for working with reference material and reasoning through implementation details. As there are a lot of cases and the scramble logic makes it convinient to use it.
+A 3×3 timer for speedcubing with CFOP practice.
 
 **Timer controls:** Hold Space until the timer is ready, then release. With
 inspection enabled, the first release starts inspection. Hold and release
@@ -16,5 +16,7 @@ history or export a backup from Settings -> Data.
 ### Software and tools
 
 The details credits table is present at [THIRD_PARTY.md](THIRD_PARTY.md)
+
+This is built alongside [Claude](https://claude.ai/), used as a coding partner for working with reference material and reasoning through implementation details. As there are a lot of cases and the scramble logic makes it convinient to use it.
 
 The app icon and cube diagrams were created for Cube Rodder. Third-party credits are in [THIRD_PARTY.md](./THIRD_PARTY.md), and the font licences are in [public/licenses/](./public/licenses/).
