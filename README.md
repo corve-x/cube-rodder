@@ -1,25 +1,17 @@
 # Cube Rodder
 
-A timer for your 3×3 solves. Hold Space until the timer is ready, release to go into inspction and the again Hold to start, press space when done.
+A 3×3 timer for speedcubing with CFOP practice. This is built alongside [Claude](https://claude.ai/), used as a coding partner for working with reference material and reasoning through implementation details. As there are a lot of cases and the scramble logic makes it convinient to use it.
 
-- The dedicated CFOP practice lets you time your cross, F2L, OLL and PLL.
-- All 57 OLL and 21 PLL cases are already present in the timer. You can select a particular case and time it.
-- Multiple sessions, all times and saves are local to the browser can be either imported from cstimer or exported.
-- Seperate statistics details.
-- Schematic diagrams for scrambles and practice modes.
-- All features highly customizable from settings.
-- Timer delay, 3 fonts to choose from, customize appearence for app and cube.
-- Save presets and switch between at any time.
+**Timer controls:** Hold Space until the timer is ready, then release. With
+inspection enabled, the first release starts inspection. Hold and release
+again to start the solve. Press Space when you finish.
 
-## Credits and acknowledgements
+**Practice:** Time your cross or F2L, or pick from 57 OLL and 21 PLL cases.
+Practice attempts have their own history, so drills stay out of your full
+solve averages.
 
-I built Cube Rodder alongside [Claude](https://claude.ai/), used as a coding partner for working with reference material and reasoning through implementation details. As there are a lot of cases and the scramble logic makes it convinient to use it.
-
-### Speedcubing sources
-
-- **CubeHead’s OLL and PLL guides** are the main references for the 57 OLL and 21 PLL cases. I used them for case names, groupings, recognition patterns, and suggested algorithms. Cube Rodder draws the diagrams from sticker data and includes its own recognition tips. PLL algorithms marked “added alternative” are separate from the guide material. [CubeHead’s full OLL walkthrough](https://www.youtube.com/watch?v=Ysy1S8ADzqw) · [CubeHead’s OLL and PLL resources](https://www.cube.academy/intermediate-last-layer)
-- **cubing.js** generates the random-state 3×3 scrambles used by the timer. [Source code](https://github.com/cubing/cubing.js)
-- **csTimer** is the reference for the solve-export format supported by Cube Rodder’s importer. This lets cubers bring their existing solve history into the app. [csTimer](https://cstimer.net/) · [Source code](https://github.com/cs0x7f/cstimer)
+**Sessions:** Solves are saved in this browser. You can import your csTimer
+history or export a backup from Settings -> Data.
 
 ### Software and tools
 
