@@ -10,7 +10,7 @@ import {
   type LayoutSettings,
   type Settings,
 } from "../core/types";
-import { db, saveSettings } from "../db/db";
+import { db, resetSettings, saveSettings } from "../db/db";
 import { useSettings } from "../ui/hooks";
 import { offlineLabel, usePwa } from "../ui/pwa";
 
@@ -88,12 +88,22 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 function Presets() {
   const settings = useSettings();
-  const presets = useLiveQuery(() => db.presets.toArray(), []);
+  const presets = useLiveQuery(
+    () =>
+      db.presets
+        .filter((preset) => !["preset-daily", "preset-pll"].includes(preset.id))
+        .toArray(),
+    [],
+  );
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
+    if (name.trim().toLowerCase() === "original") {
+      setMessage("Original is the built-in preset. Choose another name.");
+      return;
+    }
     await db.presets.add({
       id: `preset-${newId()}`,
       name: name.trim(),
@@ -106,6 +116,23 @@ function Presets() {
   return (
     <Group title="Layout presets">
       <ul className="m-0 grid list-none gap-2 p-0">
+        <li className="flex flex-wrap items-center gap-2">
+          <span className="flex-1">Original</span>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={async () => {
+              try {
+                await resetSettings();
+                setMessage("Original settings restored.");
+              } catch {
+                setMessage("Couldn't reset settings. Please try again.");
+              }
+            }}
+          >
+            Reset to defaults
+          </button>
+        </li>
         {presets
           ?.sort((a, b) => a.createdAt - b.createdAt)
           .map((p) => (
@@ -335,7 +362,9 @@ export function SettingsSheet({ onClose }: { onClose: () => void }) {
       </Group>
       <Presets />
       <DataPanel />
-      <p className="muted mb-0 text-sm">{offlineLabel(pwa)}</p>
+      {pwa.offline !== "unsupported" && (
+        <p className="muted mb-0 text-sm">{offlineLabel(pwa)}</p>
+      )}
     </Sheet>
   );
 }

@@ -1,5 +1,5 @@
 import { CREATOR, SCOPE_NOTE } from "../content";
-import { offlineLabel, usePwa } from "../ui/pwa";
+import { usePwa } from "../ui/pwa";
 
 export default function AboutPage() {
   const pwa = usePwa();

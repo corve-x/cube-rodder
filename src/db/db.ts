@@ -44,25 +44,6 @@ export class CubeDb extends Dexie {
         name: "Session 1",
         createdAt: Date.now(),
       });
-      tx.table("presets").bulkAdd([
-        {
-          id: "preset-daily",
-          name: "Daily 3×3",
-          createdAt: 0,
-          layout: { ...DEFAULT_LAYOUT, inspection: true },
-        },
-        {
-          id: "preset-pll",
-          name: "PLL drills",
-          createdAt: 0,
-          layout: {
-            ...DEFAULT_LAYOUT,
-            holdMs: 200,
-            showHistory: false,
-            timerScale: 0.85,
-          },
-        },
-      ]);
     });
   }
 }
@@ -77,6 +58,18 @@ export const loadSettings = async (d = db): Promise<Settings> => ({
 export async function saveSettings(patch: Partial<Settings>, d = db) {
   await d.transaction("rw", d.settings, async () => {
     await d.settings.put({ ...(await loadSettings(d)), ...patch, id: "app" });
+  });
+}
+
+export async function resetSettings(d = db): Promise<void> {
+  await d.transaction("rw", d.settings, async () => {
+    const { activeSessionId } = await loadSettings(d);
+
+    await d.settings.put({
+      ...DEFAULT_SETTINGS,
+      activeSessionId,
+      id: "app",
+    });
   });
 }
 
